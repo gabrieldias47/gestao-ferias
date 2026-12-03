@@ -366,16 +366,7 @@ async function save(){
   let t=totals(p,editId),c=conflict(p,a,b,editId),n=days(a,b);
   if(t.count>=3||t.days+n>30||c.length){validate();return}
   let parcel=t.count+1;
-  let msg=(editId?"Salvar alterações":"Confirmar agendamento")+"?
-
-Funcionário: "+p+"
-Funções: "+rolesOf(p).join(", ")+"
-Parcela: "+parcel+" de até 3
-Período: "+fmt(a)+" a "+fmt(b)+"
-Duração: "+n+" dia(s)
-Total programado: "+(t.days+n)+" de 30 dias.
-
-Confirma?";
+  let msg=(editId?"Salvar alterações":"Confirmar agendamento")+"?\n\nFuncionário: "+p+"\nFunções: "+rolesOf(p).join(", ")+"\nParcela: "+parcel+" de até 3\nPeríodo: "+fmt(a)+" a "+fmt(b)+"\nDuração: "+n+" dia(s)\nTotal programado: "+(t.days+n)+" de 30 dias.\n\nConfirma?";
   if(!confirm(msg))return;
   let obj={id:editId||("f"+Date.now()+Math.random().toString(16).slice(2)),person:p,role:$("role").value,start:a,end:b};
   if(editId)bookings=bookings.map(x=>x.id===editId?obj:x);
@@ -418,7 +409,7 @@ function render(){
   $("bookingList").innerHTML=list.length?list.map(b=>'<div class="item"><div><b>'+esc(b.person)+'</b><small>'+esc(rolesOf(b.person).join(" · "))+'<br>'+fmt(b.start)+' — '+fmt(b.end)+' · '+days(b.start,b.end)+' dias</small></div><span class="pill">'+(b.end<today()?"Concluída":b.start>today()?"Programada":"Em férias")+'</span></div>').join(""):'<div class="empty">Nenhuma parcela agendada para esta seleção.</div>';
   $("allBookings").innerHTML=bookings.length?bookings.slice().sort((a,b)=>a.start.localeCompare(b.start)).map(b=>{
     let arr=personBookings(b.person),idx=arr.findIndex(x=>x.id===b.id)+1;
-    let actionCell = isAdmin ? '<td><button class="secondary" onclick="edit(''+b.id+'')">Editar</button> <button class="danger" onclick="remove(''+b.id+'')">Excluir</button></td>' : '';
+    let actionCell = isAdmin ? '<td><button class="secondary" onclick="edit(\''+b.id+'\')">Editar</button> <button class="danger" onclick="remove(\''+b.id+'\')">Excluir</button></td>' : '';
     return '<tr><td><b>'+esc(b.person)+'</b></td><td>'+esc(rolesOf(b.person).join(", "))+'</td><td>'+idx+' de '+arr.length+'</td><td>'+fmt(b.start)+' a '+fmt(b.end)+'</td><td>'+days(b.start,b.end)+'</td><td><span class="pill">'+(b.end<today()?"Concluída":b.start>today()?"Programada":"Em andamento")+'</span></td>'+actionCell+'</tr>';
   }).join(""):'<tr><td colspan="'+(isAdmin?7:6)+'" class="empty">Nenhuma férias cadastrada.</td></tr>';
 }
