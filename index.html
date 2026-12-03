@@ -1,0 +1,517 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gestão de Férias - Oficinas e Ferramentaria</title>
+<style>
+:root{font-family:Inter,Segoe UI,Arial,sans-serif;color:#182b2a;background:#f3f7f7;font-synthesis:none}*{box-sizing:border-box}body{margin:0}header{background:linear-gradient(120deg,#00807C,#00807C);color:white;padding:24px max(20px,calc((100% - 1450px)/2));display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap}h1{font-size:clamp(22px,3vw,30px);margin:0}header p{margin:5px 0 0;color:#d9efee}.wrap{max-width:1450px;margin:auto;padding:22px}.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:16px}.stat,.panel{background:white;border:1px solid #e1e9e8;border-radius:14px;box-shadow:0 4px 18px #1c35340b}.stat{padding:16px}.stat small{color:#687876}.stat strong{display:block;font-size:27px;margin-top:4px}.layout{display:grid;grid-template-columns:370px 1fr;gap:16px}.panel{padding:18px;margin-bottom:16px}.panel h2{font-size:15px;margin:0 0 14px;color:#00807C}.field{margin:10px 0}.field label{display:block;font-size:12px;font-weight:700;color:#52605f;margin-bottom:5px}input,select,button{font:inherit}input,select{width:100%;padding:10px;border:1px solid #d4e1e0;border-radius:8px;background:white;color:#182b2a}button{border:0;border-radius:8px;padding:10px 13px;background:#00807C;color:white;font-weight:650;cursor:pointer}button.secondary{background:#e6f3f2;color:#00807C}button.danger{background:#fff0f0;color:#a12c2c}button:disabled{opacity:.45;cursor:not-allowed}.actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.notice{padding:11px;border-radius:9px;font-size:13px;margin:12px 0;background:#edf5f4;color:#52605f}.notice.ok{background:#e7f7ed;color:#17643a}.notice.bad{background:#fff0ef;color:#a12c2c}.calendar-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}.calendar-head h2{margin:0;text-transform:capitalize;text-align:center}.calendar{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}.weekday{text-align:center;color:#71807f;font-size:11px;font-weight:700;padding:7px 0}.day{min-height:92px;border:1px solid #e0e9e8;border-radius:9px;padding:6px;background:#f7fbfb;cursor:pointer;overflow:hidden}.day:hover{border-color:#00807C}.day.readonly{cursor:default}.day.readonly:hover{border-color:#e0e9e8}.day.muted{opacity:.32}.day.today{outline:2px solid #00807C}.day.selected{background:#d9efee!important;border:2px solid #00807C}.day.blocked{background:#fff0ef;border-color:#f2c6c3}.day.mine{background:#e8f7ed;border-color:#b9e3c8}.day b{font-size:12px}.tag{display:block;font-size:10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:4px;color:#52605f}.legend{display:flex;gap:14px;flex-wrap:wrap;color:#687876;font-size:11px;margin-top:12px}.dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:5px}.list{display:flex;flex-direction:column;gap:8px}.item{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px;border:1px solid #e2eae9;border-radius:9px}.item small{display:block;color:#71807f;margin-top:3px}.pill{font-size:10px;background:#eef3f7;color:#395452;border-radius:99px;padding:3px 7px}.tablewrap{overflow:auto}table{border-collapse:collapse;width:100%;font-size:13px}th,td{text-align:left;padding:10px;border-bottom:1px solid #e3ebea;white-space:nowrap}th{color:#627270;font-size:11px;text-transform:uppercase}.empty{color:#7a8988;text-align:center;padding:24px}.muted{color:#71807f;font-size:12px}.foot{color:#7a8988;font-size:11px;margin-top:12px}.team-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:9px}.team-person{border:1px solid #e1e9e8;border-radius:10px;padding:11px;display:flex;align-items:center;gap:10px}.team-person .lamp{width:12px;height:12px;flex:0 0 12px;border-radius:50%}.team-person strong{display:block;font-size:13px}.team-person small{display:block;color:#657775;font-size:11px;margin-top:3px}.team-person.red{background:#fff0ef;border-color:#efc4c1}.team-person.green{background:#e9f7ed;border-color:#c3e4cc}.team-person.gray{background:#f0f2f5;border-color:#dce1e7}.parcel-info{font-size:12px;color:#596b69;background:#f2f7f6;border-radius:8px;padding:9px}.click-help{font-size:12px;color:#536b69;margin:8px 0 0}.calendar-toolbar{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}.calendar-toolbar .actions{align-items:center}
+.modal-backdrop{position:fixed;inset:0;background:#102b2acc;display:none;align-items:center;justify-content:center;padding:18px;z-index:1000}
+.modal-backdrop.open{display:flex}.modal{background:#fff;border-radius:16px;width:min(1040px,94vw);max-height:86vh;overflow:auto;padding:24px;box-shadow:0 20px 60px #102b2a55}
+.login-modal{width:min(390px,94vw)}
+.modal-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:12px}
+.modal-head h2{margin:0;color:#00807C;font-size:21px}.sector-list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:stretch}
+.sector-card{border:1px solid #dce9e7;border-radius:11px;padding:13px;background:#fbfdfd;min-width:0}
+.sector-card h3{font-size:15px;color:#00807C;margin:0 0 10px}
+.sector-people{display:grid;grid-template-columns:1fr;gap:7px}
+.sector-person{border:1px solid;border-radius:9px;padding:9px 10px;display:flex;align-items:center;gap:9px;min-height:48px;font-size:13px;font-weight:650}
+.sector-person .status-dot{width:12px;height:12px;flex:0 0 12px;border-radius:50%}
+.sector-person.red{background:#fff0ef;border-color:#efc4c1;color:#8e2925}
+.sector-person.red .status-dot{background:#df514b}
+.sector-person.green{background:#e9f7ed;border-color:#bfe3c9;color:#21683b}
+.sector-person.green .status-dot{background:#2d9d5b}
+.sector-person.gray{background:#f0f2f5;border-color:#dce1e7;color:#586575}
+.sector-person.gray .status-dot{background:#98a2af}
+.modal-legend{display:flex;gap:16px;align-items:center;justify-content:flex-start;flex-wrap:wrap;margin:0 0 14px;color:#53636f;font-size:11px}
+.modal-legend .dot{width:9px;height:9px;border-radius:50%;display:inline-block;margin-right:5px}
+.pending-toolbar{display:flex;justify-content:center;margin-top:16px}
+.pending-toolbar button{font-size:12px;padding:9px 14px}
+.pending-panel{margin-top:14px;border-top:1px solid #e1e9e8;padding-top:14px}
+.pending-panel h3{font-size:14px;color:#00807C;margin:0 0 8px}
+.pending-panel .pending-sector{margin-bottom:12px}
+.pending-person{display:flex;justify-content:space-between;gap:10px;align-items:center;background:#f0f2f5;border:1px solid #dce1e7;border-radius:8px;padding:8px 10px;font-size:12px;color:#465568;margin-top:6px}
+.pending-person strong{font-size:12px}.pending-person small{color:#667587;font-size:11px;white-space:nowrap}
+.modal-head h2{font-size:22px}
+.mode-badge{font-size:12px;padding:6px 10px;border-radius:99px;background:#006663;color:#d9efee;font-weight:600}
+.mode-badge.admin{background:#e7f7ed;color:#17643a}
+.btn-admin-header{background:#182b2a;color:#fff}
+[hidden]{display:none!important}
+@media(max-width:760px){.modal{padding:18px;width:96vw}.sector-list{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:520px){.sector-list{grid-template-columns:1fr}.modal-head h2{font-size:18px}}
+body.modal-open{overflow:hidden}@media(max-width:950px){.layout{grid-template-columns:1fr}.stats{grid-template-columns:repeat(2,1fr)}}@media(max-width:560px){.wrap{padding:12px}.panel{padding:13px}.day{min-height:68px;padding:4px}.tag{font-size:9px}.stats{gap:8px}.stat{padding:12px}.calendar-head button{padding:8px}.team-grid{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <h1>Gestão de Férias - Oficinas e Ferramentaria</h1>
+    <p>Planejamento por equipe • até 3 parcelas • limite de 30 dias</p>
+  </div>
+  <div class="actions">
+    <span id="modeBadge" class="mode-badge">Modo Funcionário (Visualização)</span>
+    <button id="export" class="secondary">Exportar backup</button>
+    <button id="csv" class="secondary">Relatório CSV</button>
+    <button id="importBtn" class="secondary admin-only" hidden>Importar backup</button>
+    <input id="importFile" type="file" accept=".json,application/json" hidden>
+    <button id="openAdminBtn" class="btn-admin-header">Admin</button>
+    <button id="logoutAdminBtn" class="danger" hidden>Sair do Admin</button>
+  </div>
+</header>
+
+<div class="wrap">
+<section class="stats">
+  <div class="stat"><small>Colaboradores ativos</small><strong id="sPeople">0</strong></div>
+  <div class="stat"><small>Férias hoje</small><strong id="sVacations">0</strong></div>
+</section>
+
+<div class="layout">
+<aside>
+  <section class="panel admin-only" id="schedulePanel" hidden>
+    <h2>Programar férias</h2>
+    <div class="field"><label for="role">Função / equipe</label><select id="role"></select></div>
+    <div class="field"><label for="person">Colaborador</label><select id="person"></select></div>
+    <div class="parcel-info" id="parcelInfo">Selecione um colaborador para ver o saldo de parcelas e dias.</div>
+    <div class="field"><label for="start">Início da parcela</label><input id="start" type="date"></div>
+    <div class="field"><label for="end">Fim da parcela</label><input id="end" type="date"></div>
+    <p class="click-help">Você também pode escolher o período clicando no calendário grande: clique uma vez na data inicial e outra na data final.</p>
+    <div id="validation" class="notice">Selecione a pessoa e o período para validar.</div>
+    <div class="actions">
+      <button id="save" style="flex:1" disabled>Confirmar férias</button>
+      <button id="cancelEdit" class="secondary" hidden>Cancelar edição</button>
+    </div>
+    <p class="foot">Cada pessoa pode dividir os 30 dias em até 3 parcelas. A validação impede sobreposição com férias próprias ou de colegas da mesma função, inclusive em funções compartilhadas.</p>
+  </section>
+
+  <section class="panel">
+    <div class="calendar-toolbar">
+      <h2>Visão geral da equipe</h2>
+      <button type="button" id="openTeamModal">Ver todos os funcionários</button>
+    </div>
+    <div class="field"><label for="teamRole">Equipe para visualizar</label><select id="teamRole"></select></div>
+    <div class="legend">
+      <span><i class="dot" style="background:#e45a55"></i>Em férias hoje</span>
+      <span><i class="dot" style="background:#36a765"></i>Com férias programadas / liberado hoje</span>
+      <span><i class="dot" style="background:#9aa4b1"></i>Sem férias marcadas</span>
+    </div>
+    <div id="teamOverview" class="team-grid" style="margin-top:12px"></div>
+  </section>
+
+  <section class="panel">
+    <h2>Parcelas desta equipe</h2>
+    <div class="field"><label for="filterRole">Mostrar parcelas de</label><select id="filterRole"></select></div>
+    <div id="bookingList" class="list"></div>
+  </section>
+</aside>
+
+<main>
+  <section class="panel">
+    <div class="calendar-toolbar">
+      <div class="calendar-head" style="flex:1">
+        <button id="prev" class="secondary">‹ Anterior</button>
+        <h2 id="month"></h2>
+        <button id="next" class="secondary">Próximo ›</button>
+      </div>
+      <div class="actions admin-only" hidden>
+        <button id="clearSelection" class="secondary">Limpar seleção</button>
+      </div>
+    </div>
+    <div id="calendar" class="calendar"></div>
+    <div class="legend">
+      <span class="admin-only" hidden><i class="dot" style="background:#d9efee"></i>Período selecionado</span>
+      <span><i class="dot" style="background:#fff0ef"></i>Há alguém da equipe em férias</span>
+      <span class="admin-only" hidden><i class="dot" style="background:#e8f7ed"></i>Férias da pessoa selecionada</span>
+    </div>
+    <p class="muted" id="calendarHelp">Modo visualização: navegue pelos meses ou filtre por equipe para consultar as férias.</p>
+  </section>
+
+  <section class="panel">
+    <h2>Todos os períodos de férias</h2>
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Colaborador</th>
+            <th>Função</th>
+            <th>Parcela</th>
+            <th>Período</th>
+            <th>Dias</th>
+            <th>Status</th>
+            <th class="admin-only" hidden>Ação</th>
+          </tr>
+        </thead>
+        <tbody id="allBookings"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+</div>
+
+<!-- Modal Funcionários por Setor -->
+<div class="modal-backdrop" id="teamModal" role="dialog" aria-modal="true" aria-labelledby="teamModalTitle">
+  <section class="modal">
+    <div class="modal-head"><h2 id="teamModalTitle">Funcionários por setor</h2><button type="button" class="secondary" id="closeTeamModal">Fechar ✕</button></div>
+    <div class="modal-legend" id="teamModalLegend">
+      <span><i class="dot" style="background:#df514b"></i>Em férias agora</span>
+      <span><i class="dot" style="background:#2d9d5b"></i>Ativo</span>
+      <span><i class="dot" style="background:#2d9d5b"></i>Sem férias marcadas</span>
+    </div>
+    <div id="allTeamBySector" class="sector-list"></div>
+    <div class="pending-toolbar"><button type="button" class="secondary" id="togglePending">Ver quem ainda não marcou todas as férias</button></div>
+    <div id="pendingVacations" class="pending-panel" hidden></div>
+  </section>
+</div>
+
+<!-- Modal Login Admin -->
+<div class="modal-backdrop" id="adminModal" role="dialog" aria-modal="true" aria-labelledby="adminModalTitle">
+  <section class="modal login-modal">
+    <div class="modal-head">
+      <h2 id="adminModalTitle">Acesso Administrador</h2>
+      <button type="button" class="secondary" id="closeAdminModal">✕</button>
+    </div>
+    <form id="adminLoginForm">
+      <div class="field">
+        <label for="adminEmail">E-mail</label>
+        <input id="adminEmail" type="email" required placeholder="seu-email@exemplo.com">
+      </div>
+      <div class="field">
+        <label for="adminPass">Senha</label>
+        <input id="adminPass" type="password" required placeholder="••••••••">
+      </div>
+      <div id="loginError" class="notice bad" hidden></div>
+      <div class="actions" style="margin-top:14px">
+        <button type="submit" id="submitLoginBtn" style="flex:1">Entrar</button>
+        <button type="button" class="secondary" id="cancelLoginBtn">Cancelar</button>
+      </div>
+    </form>
+  </section>
+</div>
+
+<p class="foot">Os dados são sincronizados em tempo real na nuvem. Apenas o administrador autenticado pode fazer alterações.</p>
+</div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getAuth, signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js";
+import { getFirestore, doc, setDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDCUQ-c4Ib_NzD28TP4xz55KVjeZeboYVg",
+  authDomain: "gestao-8411f.firebaseapp.com",
+  projectId: "gestao-8411f",
+  storageBucket: "gestao-8411f.firebasestorage.app",
+  messagingSenderId: "212239422308",
+  appId: "1:212239422308:web:6d49eb2cddeb8934052071",
+  measurementId: "G-QT11BKF0K7"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const DATA_DOC = doc(db, "sistema", "ferias_oficinas");
+
+const ROLES={"Técnicos líderes":["Anderson Alves","Robson","Carlos Dias"],"Mecânicos":["Antonio Anderson","Eberton","Marcos Martins","Amil Pereira","Sergio Luiz"],"Torneiros":["Thais","Edson Junior","Carlos Dias"],"Caldeireiros":["Marcos Martins","Anderson Luna"],"Componentes":["Ian Carapeticow","Alana Assis","Rodrigo Geroncio","Rodrigo Baratta","Pedro Suzano"],"Ferramentaria":["Alex","Paulo","Gabriel","Wagner","Gabriela"]};
+const DEFAULT_BOOKINGS=[{"id":"real1","person":"Alex","role":"","start":"2026-07-06","end":"2026-08-04"},{"id":"real2","person":"Amil Pereira","role":"","start":"2026-11-23","end":"2026-11-27"},{"id":"real3","person":"Amil Pereira","role":"","start":"2027-03-01","end":"2027-03-25"},{"id":"real4","person":"Anderson Alves","role":"","start":"2027-02-15","end":"2027-03-16"},{"id":"real5","person":"Anderson Luna","role":"","start":"2026-02-23","end":"2026-03-06"},{"id":"real6","person":"Anderson Luna","role":"","start":"2026-07-13","end":"2026-07-30"},{"id":"real7","person":"Antonio Anderson","role":"","start":"2026-04-13","end":"2026-04-22"},{"id":"real8","person":"Antonio Anderson","role":"","start":"2026-07-01","end":"2026-07-20"},{"id":"real9","person":"Carlos Dias","role":"","start":"2026-07-20","end":"2026-07-31"},{"id":"real10","person":"Carlos Dias","role":"","start":"2027-01-18","end":"2027-02-04"},{"id":"real11","person":"Eberton","role":"","start":"2026-12-28","end":"2027-01-26"},{"id":"real12","person":"Edson Junior","role":"","start":"2027-01-04","end":"2027-01-13"},{"id":"real13","person":"Edson Junior","role":"","start":"2027-02-11","end":"2027-03-02"},{"id":"real14","person":"Marcos Martins","role":"","start":"2026-04-06","end":"2026-04-19"},{"id":"real15","person":"Marcos Martins","role":"","start":"2026-06-08","end":"2026-06-18"},{"id":"real16","person":"Marcos Martins","role":"","start":"2026-10-05","end":"2026-10-09"},{"id":"real17","person":"Paulo","role":"","start":"2026-09-09","end":"2026-10-08"},{"id":"real18","person":"Robson","role":"","start":"2026-03-30","end":"2026-04-18"},{"id":"real19","person":"Robson","role":"","start":"2026-12-28","end":"2027-01-07"},{"id":"real20","person":"Rodrigo Baratta","role":"","start":"2026-12-28","end":"2027-01-07"},{"id":"real21","person":"Rodrigo Baratta","role":"","start":"2027-02-01","end":"2027-02-14"},{"id":"real22","person":"Rodrigo Baratta","role":"","start":"2027-03-22","end":"2027-03-26"},{"id":"real23","person":"Sergio Luiz","role":"","start":"2026-02-09","end":"2026-02-13"},{"id":"real24","person":"Sergio Luiz","role":"","start":"2026-05-04","end":"2026-05-23"},{"id":"real25","person":"Sergio Luiz","role":"","start":"2026-08-03","end":"2026-08-07"},{"id":"real26","person":"Wagner","role":"","start":"2026-11-23","end":"2026-12-22"}];
+
+let bookings = [...DEFAULT_BOOKINGS];
+let cloudHasDoc = false;
+let isAdmin = false;
+let month = new Date(new Date().getFullYear(), new Date().getMonth(), 1);
+let editId = null, rangeStart = null, rangeEnd = null;
+
+const $=id=>document.getElementById(id),pad=n=>String(n).padStart(2,"0"),iso=d=>d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate()),date=s=>new Date(s+"T12:00:00"),fmt=s=>date(s).toLocaleDateString("pt-BR"),days=(a,b)=>Math.round((date(b)-date(a))/86400000)+1,allPeople=[...new Set(Object.values(ROLES).flat())],rolesOf=n=>Object.keys(ROLES).filter(r=>ROLES[r].includes(n)),overlap=(a,b,c,d)=>a<=d&&c<=b,today=()=>iso(new Date());
+
+function personBookings(p,ignore){return bookings.filter(b=>b.person===p&&b.id!==ignore)}
+function totals(p,ignore){let arr=personBookings(p,ignore);return {count:arr.length,days:arr.reduce((n,b)=>n+days(b.start,b.end),0)}}
+
+async function persist(){
+  if(!isAdmin) return;
+  try {
+    await setDoc(DATA_DOC, { bookings, updatedAt: new Date().toISOString() });
+  } catch (err) {
+    alert("Erro ao salvar na nuvem: " + err.message);
+  }
+}
+
+function conflict(p,a,b,ignore){let hits=[];for(const x of bookings){if(x.id===ignore||!overlap(a,b,x.start,x.end))continue;let shared=rolesOf(p).filter(r=>rolesOf(x.person).includes(r));if(x.person===p)hits.push("A pessoa já possui uma parcela de "+fmt(x.start)+" a "+fmt(x.end)+".");else if(shared.length)hits.push(x.person+" ("+shared.join(", ")+") já está de férias de "+fmt(x.start)+" a "+fmt(x.end)+".")}return [...new Set(hits)]}
+
+function validate(){let p=$("person").value,a=$("start").value,b=$("end").value,box=$("validation"),ok=false;if(!p||!a||!b){box.className="notice";box.textContent="Selecione a pessoa e informe o período (ou clique nas datas do calendário)."}else if(b<a){box.className="notice bad";box.textContent="A data final não pode ser anterior à inicial."}else{let total=totals(p,editId),n=days(a,b),c=conflict(p,a,b,editId),messages=[];if(total.count>=3)messages.push("Limite de 3 parcelas atingido.");if(total.days+n>30)messages.push("Limite de 30 dias excedido: já existem "+total.days+" dia(s), e esta parcela tem "+n+".");if(c.length)messages.push(...c);if(messages.length){box.className="notice bad";box.innerHTML="<b>Não é possível agendar:</b><br>"+messages.map(esc).join("<br>")}else{ok=true;box.className="notice ok";box.textContent="Período disponível — parcela "+(total.count+1)+" de no máximo 3; total após agendar: "+(total.days+n)+"/30 dias."}}$("save").disabled=!ok;$("save").textContent=editId?"Salvar alterações":"Confirmar férias";updateParcelInfo()}
+
+function updateParcelInfo(){let p=$("person").value;if(!p){$("parcelInfo").textContent="Selecione um colaborador para ver o saldo de parcelas e dias.";return}let t=totals(p,editId);$("parcelInfo").innerHTML="<b>"+esc(p)+"</b>: "+t.count+"/3 parcelas utilizadas • "+t.days+"/30 dias programados.<br>Restam "+(3-t.count)+" parcela(s) e "+(30-t.days)+" dia(s)."}
+
+function applyRoleUI(){
+  document.querySelectorAll(".admin-only").forEach(el => { el.hidden = !isAdmin; });
+  $("openAdminBtn").hidden = isAdmin;
+  $("logoutAdminBtn").hidden = !isAdmin;
+  const badge = $("modeBadge");
+  if(isAdmin){
+    badge.textContent = "Modo Administrador (Edição liberada)";
+    badge.classList.add("admin");
+    $("calendarHelp").textContent = "Clique na data inicial e depois na data final. Para selecionar outro período, clique novamente em uma data inicial.";
+  } else {
+    badge.textContent = "Modo Funcionário (Visualização)";
+    badge.classList.remove("admin");
+    $("calendarHelp").textContent = "Modo visualização: navegue pelos meses ou filtre por equipe para consultar as férias.";
+    editId = null;
+    rangeStart = rangeEnd = null;
+  }
+  render();
+}
+
+function openAdminModal(){
+  $("loginError").hidden = true;
+  $("adminLoginForm").reset();
+  $("adminModal").classList.add("open");
+  document.body.classList.add("modal-open");
+  $("adminEmail").focus();
+}
+
+function closeAdminModal(){
+  $("adminModal").classList.remove("open");
+  document.body.classList.remove("modal-open");
+}
+
+function setup(){
+  for(const r of Object.keys(ROLES)){
+    $("role").add(new Option(r+" ("+ROLES[r].length+")",r));
+    $("filterRole").add(new Option(r,r));
+    $("teamRole").add(new Option(r,r));
+  }
+  $("filterRole").add(new Option("Todas as funções","Todas"),0);
+  $("filterRole").value="Todas";
+  $("role").value=Object.keys(ROLES)[0];
+  populatePeople();
+  $("role").onchange=populatePeople;
+  ["person","start","end"].forEach(id=>$(id).addEventListener("change",validate));
+  $("save").onclick=save;
+  $("cancelEdit").onclick=cancelEdit;
+  $("prev").onclick=()=>{month=new Date(month.getFullYear(),month.getMonth()-1,1);render()};
+  $("next").onclick=()=>{month=new Date(month.getFullYear(),month.getMonth()+1,1);render()};
+  $("filterRole").onchange=render;
+  $("teamRole").onchange=render;
+  $("openTeamModal").onclick=openTeamModal;
+  $("closeTeamModal").onclick=closeTeamModal;
+  $("togglePending").onclick=togglePendingVacations;
+  $("teamModal").addEventListener("click",e=>{if(e.target===$("teamModal"))closeTeamModal()});
+  $("adminModal").addEventListener("click",e=>{if(e.target===$("adminModal"))closeAdminModal()});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"){closeTeamModal();closeAdminModal()}});
+  $("clearSelection").onclick=()=>{rangeStart=rangeEnd=null;$("start").value="";$("end").value="";validate();render()};
+  $("export").onclick=backup;
+  $("csv").onclick=csv;
+  $("importBtn").onclick=()=>$("importFile").click();
+  $("importFile").onchange=importBackup;
+
+  $("openAdminBtn").onclick=openAdminModal;
+  $("closeAdminModal").onclick=closeAdminModal;
+  $("cancelLoginBtn").onclick=closeAdminModal;
+  $("logoutAdminBtn").onclick=()=>signOut(auth);
+  $("adminLoginForm").onsubmit = async (e) => {
+    e.preventDefault();
+    const btn = $("submitLoginBtn");
+    const errBox = $("loginError");
+    btn.disabled = true;
+    btn.textContent = "Entrando...";
+    errBox.hidden = true;
+    try {
+      await signInWithEmailAndPassword(auth, $("adminEmail").value.trim(), $("adminPass").value);
+      closeAdminModal();
+    } catch (err) {
+      errBox.textContent = "E-mail ou senha inválidos.";
+      errBox.hidden = false;
+    } finally {
+      btn.disabled = false;
+      btn.textContent = "Entrar";
+    }
+  };
+
+  onSnapshot(DATA_DOC, (snap) => {
+    if (snap.exists()) {
+      cloudHasDoc = true;
+      const data = snap.data();
+      if (Array.isArray(data.bookings)) {
+        bookings = data.bookings;
+        render();
+        validate();
+      }
+    } else {
+      cloudHasDoc = false;
+      bookings = [...DEFAULT_BOOKINGS];
+      render();
+    }
+  });
+
+  onAuthStateChanged(auth, async (user) => {
+    isAdmin = Boolean(user);
+    if (isAdmin && !cloudHasDoc) {
+      await persist();
+    }
+    applyRoleUI();
+    validate();
+  });
+
+  render();
+  validate();
+}
+
+function populatePeople(){let r=$("role").value;$("person").replaceChildren(new Option("Selecione...",""));ROLES[r].forEach(p=>$("person").add(new Option(p+(rolesOf(p).length>1?" · "+rolesOf(p).join(" / "):""),p)));rangeStart=rangeEnd=null;$("start").value=$("end").value="";validate();render()}
+
+function selectDate(k){
+  if(!isAdmin) return;
+  if(!$("person").value){$("validation").className="notice bad";$("validation").textContent="Escolha primeiro o colaborador para selecionar as férias no calendário.";return}
+  if(!rangeStart||rangeEnd){rangeStart=k;rangeEnd=null}else if(k<rangeStart){rangeEnd=rangeStart;rangeStart=k}else{rangeEnd=k}
+  $("start").value=rangeStart;$("end").value=rangeEnd||rangeStart;validate();render()
+}
+
+async function save(){
+  if(!isAdmin) return;
+  let p=$("person").value,a=$("start").value,b=$("end").value;
+  if(!p||!a||!b||b<a)return;
+  let t=totals(p,editId),c=conflict(p,a,b,editId),n=days(a,b);
+  if(t.count>=3||t.days+n>30||c.length){validate();return}
+  let parcel=t.count+1;
+  let msg=(editId?"Salvar alterações":"Confirmar agendamento")+"?
+
+Funcionário: "+p+"
+Funções: "+rolesOf(p).join(", ")+"
+Parcela: "+parcel+" de até 3
+Período: "+fmt(a)+" a "+fmt(b)+"
+Duração: "+n+" dia(s)
+Total programado: "+(t.days+n)+" de 30 dias.
+
+Confirma?";
+  if(!confirm(msg))return;
+  let obj={id:editId||("f"+Date.now()+Math.random().toString(16).slice(2)),person:p,role:$("role").value,start:a,end:b};
+  if(editId)bookings=bookings.map(x=>x.id===editId?obj:x);
+  else bookings.push(obj);
+  editId=null;rangeStart=rangeEnd=null;$("start").value=$("end").value="";$("cancelEdit").hidden=true;
+  await persist();
+  render();validate();
+  alert("Férias confirmadas e salvas na nuvem!")
+}
+
+function cancelEdit(){editId=null;rangeStart=rangeEnd=null;$("start").value=$("end").value="";$("cancelEdit").hidden=true;validate();render()}
+
+async function remove(id){
+  if(!isAdmin) return;
+  let b=bookings.find(x=>x.id===id);
+  if(!b||!confirm("Excluir a parcela de "+b.person+" ("+fmt(b.start)+" a "+fmt(b.end)+")?"))return;
+  bookings=bookings.filter(x=>x.id!==id);
+  await persist();
+  render();validate()
+}
+
+function edit(id){
+  if(!isAdmin) return;
+  let b=bookings.find(x=>x.id===id);
+  if(!b)return;
+  editId=id;$("role").value=rolesOf(b.person)[0]||b.role;populatePeople();$("person").value=b.person;rangeStart=b.start;rangeEnd=b.end;$("start").value=b.start;$("end").value=b.end;$("cancelEdit").hidden=false;validate();render();window.scrollTo({top:0,behavior:"smooth"})
+}
+
+window.edit = edit;
+window.remove = remove;
+
+function render(){
+  let role=$("filterRole").value,list=bookings.filter(b=>role==="Todas"||rolesOf(b.person).includes(role)).sort((a,b)=>a.start.localeCompare(b.start));
+  $("sPeople").textContent=allPeople.length;
+  const peopleOnVacationToday=new Set(bookings.filter(b=>b.start<=today()&&b.end>=today()).map(b=>b.person));
+  $("sVacations").textContent=peopleOnVacationToday.size;
+  $("month").textContent=month.toLocaleDateString("pt-BR",{month:"long",year:"numeric"});
+  drawCalendar(role);
+  drawTeam();
+  $("bookingList").innerHTML=list.length?list.map(b=>'<div class="item"><div><b>'+esc(b.person)+'</b><small>'+esc(rolesOf(b.person).join(" · "))+'<br>'+fmt(b.start)+' — '+fmt(b.end)+' · '+days(b.start,b.end)+' dias</small></div><span class="pill">'+(b.end<today()?"Concluída":b.start>today()?"Programada":"Em férias")+'</span></div>').join(""):'<div class="empty">Nenhuma parcela agendada para esta seleção.</div>';
+  $("allBookings").innerHTML=bookings.length?bookings.slice().sort((a,b)=>a.start.localeCompare(b.start)).map(b=>{
+    let arr=personBookings(b.person),idx=arr.findIndex(x=>x.id===b.id)+1;
+    let actionCell = isAdmin ? '<td><button class="secondary" onclick="edit(''+b.id+'')">Editar</button> <button class="danger" onclick="remove(''+b.id+'')">Excluir</button></td>' : '';
+    return '<tr><td><b>'+esc(b.person)+'</b></td><td>'+esc(rolesOf(b.person).join(", "))+'</td><td>'+idx+' de '+arr.length+'</td><td>'+fmt(b.start)+' a '+fmt(b.end)+'</td><td>'+days(b.start,b.end)+'</td><td><span class="pill">'+(b.end<today()?"Concluída":b.start>today()?"Programada":"Em andamento")+'</span></td>'+actionCell+'</tr>';
+  }).join(""):'<tr><td colspan="'+(isAdmin?7:6)+'" class="empty">Nenhuma férias cadastrada.</td></tr>';
+}
+
+function drawCalendar(role){
+  let el=$("calendar");el.innerHTML="";
+  ["Seg","Ter","Qua","Qui","Sex","Sáb","Dom"].forEach(x=>{let d=document.createElement("div");d.className="weekday";d.textContent=x;el.append(d)});
+  let first=new Date(month.getFullYear(),month.getMonth(),1),start=new Date(first);start.setDate(1-((first.getDay()+6)%7));
+  let p=isAdmin?$("person").value:"";
+  for(let i=0;i<42;i++){
+    let d=new Date(start);d.setDate(start.getDate()+i);
+    if(i>=35&&d.getMonth()!==month.getMonth())break;
+    let k=iso(d),bs=bookings.filter(b=>b.start<=k&&b.end>=k&&(role==="Todas"||rolesOf(b.person).includes(role))),mine=p&&bs.some(b=>b.person===p),selected=isAdmin&&rangeStart&&k>=rangeStart&&k<=(rangeEnd||rangeStart),cell=document.createElement("div");
+    cell.className="day"+(!isAdmin?" readonly":"")+(d.getMonth()!==month.getMonth()?" muted":"")+(k===today()?" today":"")+(bs.length?" blocked":"")+(mine?" mine":"")+(selected?" selected":"");
+    cell.innerHTML="<b>"+d.getDate()+"</b>"+bs.slice(0,3).map(b=>'<span class="tag">'+esc(b.person)+'</span>').join("")+(bs.length>3?'<span class="tag">+'+(bs.length-3)+'</span>':"");
+    cell.title=bs.map(b=>b.person).join(", ");
+    if(isAdmin) cell.onclick=()=>selectDate(k);
+    el.append(cell)
+  }
+}
+
+function openTeamModal(){
+ const now=today();
+ $("pendingVacations").hidden=true;
+ $("pendingVacations").innerHTML="";
+ $("togglePending").textContent="Ver quem ainda não marcou todas as férias";
+ $("allTeamBySector").innerHTML=
+   Object.entries(ROLES).map(([sector,people])=>
+     '<section class="sector-card"><h3>'+esc(sector)+' ('+people.length+')</h3><div class="sector-people">'+
+     people.map(person=>{
+       const list=personBookings(person);
+       const current=list.find(b=>b.start<=now&&b.end>=now);
+       const status=current?'red':'green';
+       const statusText=current?'Em férias até '+fmt(current.end):list.length?'Ativo':'Sem férias marcadas';
+       return '<div class="sector-person '+status+'"><i class="status-dot"></i><span>'+esc(person)+'<small style="display:block;font-size:11px;font-weight:500;margin-top:3px">'+statusText+'</small></span></div>';
+     }).join('')+'</div></section>'
+   ).join("");
+ $("teamModal").classList.add("open");document.body.classList.add("modal-open");$("closeTeamModal").focus();
+}
+
+function togglePendingVacations(){
+ const panel=$("pendingVacations");
+ if(!panel.hidden){panel.hidden=true;$("togglePending").textContent="Ver quem ainda não marcou todas as férias";return}
+ const entries=Object.entries(ROLES).map(([sector,people])=>{
+   const pending=people.filter(person=>totals(person).days<30);
+   if(!pending.length)return "";
+   return '<section class="pending-sector"><h3>'+esc(sector)+'</h3>'+
+     pending.map(person=>{
+       const used=totals(person).days,remaining=30-used;
+       return '<div class="pending-person"><strong>'+esc(person)+'</strong><small>'+used+'/30 dias marcados · faltam '+remaining+'</small></div>';
+     }).join('')+'</section>';
+ }).join('');
+ panel.innerHTML=entries||'<p class="muted">Todos os funcionários já marcaram os 30 dias de férias.</p>';
+ panel.hidden=false;
+ $("togglePending").textContent="Ocultar funcionários pendentes";
+}
+
+function closeTeamModal(){$("teamModal").classList.remove("open");document.body.classList.remove("modal-open")}
+
+function drawTeam(){let r=$("teamRole").value||Object.keys(ROLES)[0],ppl=ROLES[r],now=today();$("teamOverview").innerHTML=ppl.map(p=>{let list=personBookings(p),current=list.find(b=>b.start<=now&&b.end>=now),status=current?"red":list.length?"green":"gray",label=current?"Em férias até "+fmt(current.end):list.length?"Liberado hoje • "+list.length+" parcela(s) marcada(s)":"Sem férias marcadas";return '<div class="team-person '+status+'"><i class="lamp" style="background:'+(status==="red"?"#df514b":status==="green"?"#2d9d5b":"#98a2af")+'"></i><div><strong>'+esc(p)+'</strong><small>'+label+'</small></div></div>'}).join("")}
+
+function esc(s){return String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function download(name,content,type){let blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download=name;a.click();URL.revokeObjectURL(url)}
+function backup(){download("backup-ferias.json",JSON.stringify({version:3,exportedAt:new Date().toISOString(),bookings},null,2),"application/json")}
+function csv(){let rows=[["Colaborador","Funções","Parcela","Início","Fim","Dias"],...bookings.map(b=>{let a=personBookings(b.person);return [b.person,rolesOf(b.person).join(" / "),a.findIndex(x=>x.id===b.id)+1,b.start,b.end,days(b.start,b.end)]})];download("relatorio-ferias.csv","\ufeff"+rows.map(r=>r.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(";")).join("\r\n"),"text/csv;charset=utf-8")}
+
+function importBackup(e){
+  if(!isAdmin) return;
+  let f=e.target.files[0];if(!f)return;let rd=new FileReader();
+  rd.onload=async()=>{
+    let old=[...bookings];
+    try{
+      let data=JSON.parse(rd.result),items=Array.isArray(data)?data:data.bookings;
+      if(!Array.isArray(items))throw Error("Arquivo inválido.");
+      let clean=items.map(b=>({id:String(b.id||("f"+Math.random())),person:b.person||b.nome,role:b.role||rolesOf(b.person||b.nome)[0],start:b.start||b.ini,end:b.end||b.fim}));
+      bookings=[];
+      for(let b of clean){
+        if(!allPeople.includes(b.person)||!b.start||!b.end||b.end<b.start||days(b.start,b.end)<1)throw Error("Há um registro inválido no backup.");
+        let t=totals(b.person);
+        if(t.count>=3||t.days+days(b.start,b.end)>30)throw Error("O backup ultrapassa o limite de 3 parcelas ou 30 dias para "+b.person+".");
+        if(conflict(b.person,b.start,b.end,null).length)throw Error("O backup contém períodos conflitantes. Dados atuais preservados.");
+        bookings.push(b)
+      }
+      await persist();
+      render();validate();
+      alert("Backup importado e salvo na nuvem com sucesso.")
+    }catch(err){bookings=old;alert(err.message||"Não foi possível importar este arquivo.")}
+    e.target.value=""
+  };
+  rd.readAsText(f)
+}
+
+setup();
+</script>
+</body>
+</html>
